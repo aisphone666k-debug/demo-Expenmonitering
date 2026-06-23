@@ -1,0 +1,7 @@
+# Local build files and folders
+node_modules/
+dist/
+.angular/
+.vscode/
+.idea/
+*.log
