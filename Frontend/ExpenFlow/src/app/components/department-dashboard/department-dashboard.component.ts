@@ -23,17 +23,17 @@ interface ChartMonthData {
   standalone: true,
   imports: [CurrencyPipe, PercentPipe, DatePipe, DecimalPipe, FormsModule],
   template: `
-    <div class="flex h-screen bg-slate-950 font-sans text-slate-100 overflow-hidden">
+    <div class="flex h-screen bg-gray-50 font-sans text-gray-900 overflow-hidden">
       <!-- Sidebar - Inspired by dark theme of image_716a61.jpg -->
-      <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col shrink-0">
+      <aside class="w-64 bg-white border-r border-gray-200 flex flex-col shrink-0">
         <!-- Brand Header -->
-        <div class="h-16 px-6 flex items-center gap-3 border-b border-slate-800">
-          <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+        <div class="h-16 px-6 flex items-center gap-3 border-b border-gray-200">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-gray-900 shadow-md shadow-indigo-500/20">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
           </div>
-          <span class="text-lg font-bold tracking-tight text-white">Expen<span class="text-indigo-400">Flow</span></span>
+          <span class="text-lg font-bold tracking-tight text-gray-900">Expen<span class="text-indigo-400">Flow</span></span>
         </div>
 
         <!-- Navigation Links -->
@@ -41,7 +41,7 @@ interface ChartMonthData {
           @if (isPurchaseUser()) {
             <a
               (click)="goToPurchaseView()"
-              class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 text-sm transition-all cursor-pointer"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:text-gray-800 hover:bg-gray-100 text-sm transition-all cursor-pointer"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"></path>
@@ -51,7 +51,7 @@ interface ChartMonthData {
           }
 
           <a
-            class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-800 text-indigo-400 font-medium text-sm transition-all"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-100 text-indigo-400 font-medium text-sm transition-all"
             href="javascript:void(0)"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -62,19 +62,19 @@ interface ChartMonthData {
         </nav>
 
         <!-- User Information & Log out -->
-        <div class="p-4 border-t border-slate-800">
-          <div class="flex items-center gap-3 px-2 py-3 rounded-xl bg-slate-950/40 border border-slate-800/50 mb-3">
+        <div class="p-4 border-t border-gray-200">
+          <div class="flex items-center gap-3 px-2 py-3 rounded-xl bg-gray-50 border border-gray-200 mb-3">
             <div class="w-9 h-9 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-sm">
               {{ operatorInitials() }}
             </div>
             <div class="overflow-hidden">
-              <div class="text-xs font-semibold text-slate-200 truncate">{{ operatorName() }}</div>
+              <div class="text-xs font-semibold text-gray-800 truncate">{{ operatorName() }}</div>
               <div class="text-[10px] text-indigo-400 font-semibold uppercase tracking-wider">User Role</div>
             </div>
           </div>
           <button
             (click)="logout()"
-            class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-slate-800 hover:bg-red-950/20 hover:text-red-300 hover:border-red-900/50 text-xs font-medium text-slate-400 transition-all cursor-pointer"
+            class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-gray-200 hover:bg-red-950/20 hover:text-red-300 hover:border-red-900/50 text-xs font-medium text-gray-600 transition-all cursor-pointer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
@@ -85,14 +85,14 @@ interface ChartMonthData {
       </aside>
 
       <!-- Main Layout Panel -->
-      <main class="flex-1 flex flex-col min-w-0 bg-slate-950 overflow-hidden">
+      <main class="flex-1 flex flex-col min-w-0 bg-gray-50 overflow-hidden">
         
         <!-- Header -->
-        <header class="bg-slate-900 border-b border-slate-800 px-8 h-16 flex items-center justify-between shrink-0 z-20">
+        <header class="bg-white border-b border-gray-200 px-8 h-16 flex items-center justify-between shrink-0 z-20">
           <div class="flex items-center gap-3">
-            <h1 class="text-lg font-bold text-white tracking-tight">Requestor Dashboard</h1>
-            <span class="text-slate-500">|</span>
-            <div class="text-xs text-slate-400">Budget inspection, receive confirmations, and postponement center</div>
+            <h1 class="text-lg font-bold text-gray-900 tracking-tight">Requestor Dashboard</h1>
+            <span class="text-gray-500">|</span>
+            <div class="text-xs text-gray-600">Budget inspection, receive confirmations, and postponement center</div>
           </div>
           <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             Active Workspace
@@ -106,8 +106,8 @@ interface ChartMonthData {
           <section class="space-y-4">
             <div class="flex justify-between items-center">
               <div>
-                <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider">Department Budget Health</h2>
-                <p class="text-[10px] text-slate-400">Real-time inspection of PO/PR allocations against target budgets to support decisions.</p>
+                <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wider">Department Budget Health</h2>
+                <p class="text-[10px] text-gray-600">Real-time inspection of PO/PR allocations against target budgets to support decisions.</p>
               </div>
             </div>
 
@@ -116,7 +116,7 @@ interface ChartMonthData {
               @for (b of departmentBudgets(); track b.department) {
                 <div 
                   [class]="budgetCardClass(b.healthStatus)"
-                  class="p-5 rounded-2xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between h-36 bg-slate-900/40"
+                  class="p-5 rounded-2xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between h-36 bg-white"
                 >
                   <!-- Accent Pulse Glow for Warnings -->
                   @if (b.healthStatus !== 'Safe') {
@@ -128,8 +128,8 @@ interface ChartMonthData {
 
                   <div class="flex justify-between items-start">
                     <div>
-                      <h3 class="text-sm font-bold text-slate-100">{{ b.department }}</h3>
-                      <span class="text-[9px] uppercase tracking-wider text-slate-500 font-semibold">{{ b.division }}</span>
+                      <h3 class="text-sm font-bold text-gray-900">{{ b.department }}</h3>
+                      <span class="text-[9px] uppercase tracking-wider text-gray-500 font-semibold">{{ b.division }}</span>
                     </div>
                     <span 
                       [class]="healthBadgeClass(b.healthStatus)"
@@ -149,11 +149,11 @@ interface ChartMonthData {
 
                   <!-- Details -->
                   <div class="space-y-1">
-                    <div class="flex justify-between text-[11px] text-slate-400">
+                    <div class="flex justify-between text-[11px] text-gray-600">
                       <span>Target Budget:</span>
-                      <span class="font-mono font-bold text-slate-200">{{ b.targetBudget | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
+                      <span class="font-mono font-bold text-gray-800">{{ b.targetBudget | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                     </div>
-                    <div class="flex justify-between text-[11px] text-slate-400">
+                    <div class="flex justify-between text-[11px] text-gray-600">
                       <span>Total Allocated (PR+PO):</span>
                       <span class="font-mono font-bold text-indigo-300">{{ b.totalAllocation | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                     </div>
@@ -161,7 +161,7 @@ interface ChartMonthData {
 
                   <!-- Bar Meter -->
                   <div class="space-y-1 pt-1.5">
-                    <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                    <div class="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
                       <div 
                         [style.width]="b.utilizationRate + '%'"
                         [class.bg-red-500]="b.healthStatus === 'Exceeded'"
@@ -171,7 +171,7 @@ interface ChartMonthData {
                       ></div>
                     </div>
                     <div class="flex justify-between text-[9px] font-bold">
-                      <span class="text-slate-500">Utilization Rate</span>
+                      <span class="text-gray-500">Utilization Rate</span>
                       <span [class.text-red-400]="b.healthStatus === 'Exceeded'"
                             [class.text-amber-400]="b.healthStatus === 'Warning'"
                             [class.text-emerald-400]="b.healthStatus === 'Safe'"
@@ -188,17 +188,17 @@ interface ChartMonthData {
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             
             <!-- Chart 1: Budget Utilization -->
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl flex flex-col justify-between min-h-[300px]">
+            <div class="bg-white border border-gray-200 p-6 rounded-3xl shadow-xl flex flex-col justify-between min-h-[300px]">
               <div>
-                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Chart 1: Budget Utilization</h3>
+                <h3 class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-4">Chart 1: Budget Utilization</h3>
                 <div class="space-y-5">
                   @for (dept of chart1Data(); track dept.name) {
                     <div class="space-y-2">
                       <div class="flex justify-between text-xs font-semibold">
-                        <span class="text-slate-300">{{ dept.name }}</span>
-                        <span class="text-slate-400 font-mono">{{ dept.rate | number:'1.0-0' }}%</span>
+                        <span class="text-gray-700">{{ dept.name }}</span>
+                        <span class="text-gray-600 font-mono">{{ dept.rate | number:'1.0-0' }}%</span>
                       </div>
-                      <div class="w-full bg-slate-950/60 border border-slate-850 rounded-full h-3.5 overflow-hidden p-0.5">
+                      <div class="w-full bg-gray-50 border border-gray-200 rounded-full h-3.5 overflow-hidden p-0.5">
                         <div 
                           [style.width]="(dept.rate > 100 ? 100 : dept.rate) + '%'"
                           [class.bg-gradient-to-r]="true"
@@ -213,24 +213,24 @@ interface ChartMonthData {
                       </div>
                     </div>
                   } @empty {
-                    <div class="text-center py-12 text-slate-500 text-xs">No active department budgets.</div>
+                    <div class="text-center py-12 text-gray-500 text-xs">No active department budgets.</div>
                   }
                 </div>
               </div>
             </div>
 
             <!-- Chart 2: Spend by Category (Top 3) -->
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl flex flex-col justify-between min-h-[300px]">
+            <div class="bg-white border border-gray-200 p-6 rounded-3xl shadow-xl flex flex-col justify-between min-h-[300px]">
               <div>
-                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Chart 2: Spend by Category (Top 3)</h3>
+                <h3 class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-4">Chart 2: Spend by Category (Top 3)</h3>
                 <div class="space-y-5">
                   @for (cat of chart2Data(); track cat.name; let idx = $index) {
                     <div class="space-y-2">
                       <div class="flex justify-between text-xs font-semibold">
-                        <span class="text-slate-300">{{ cat.name }}</span>
-                        <span class="text-slate-400 font-mono">{{ cat.amount | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
+                        <span class="text-gray-700">{{ cat.name }}</span>
+                        <span class="text-gray-600 font-mono">{{ cat.amount | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                       </div>
-                      <div class="w-full bg-slate-950/60 border border-slate-850 rounded-full h-3.5 overflow-hidden p-0.5">
+                      <div class="w-full bg-gray-50 border border-gray-200 rounded-full h-3.5 overflow-hidden p-0.5">
                         <div 
                           [style.width]="cat.pct + '%'"
                           [class.bg-gradient-to-r]="true"
@@ -245,34 +245,34 @@ interface ChartMonthData {
                       </div>
                     </div>
                   } @empty {
-                    <div class="text-center py-12 text-slate-500 text-xs">No spending recorded.</div>
+                    <div class="text-center py-12 text-gray-500 text-xs">No spending recorded.</div>
                   }
                 </div>
               </div>
             </div>
 
             <!-- Chart 3: 6-Month Spend Trend -->
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl flex flex-col justify-between min-h-[320px]">
+            <div class="bg-white border border-gray-200 p-6 rounded-3xl shadow-xl flex flex-col justify-between min-h-[320px]">
               <div>
                 <div class="flex justify-between items-center mb-4">
-                  <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Chart 3: 6-Month Spend Trend</h3>
+                  <h3 class="text-xs font-bold text-gray-600 uppercase tracking-wider">Chart 3: 6-Month Spend Trend</h3>
                   @if (selectedMonthFilter()) {
                     <button (click)="clearMonthFilter()" class="text-[10px] text-indigo-400 hover:text-indigo-300 font-bold bg-indigo-500/10 px-2 py-0.5 rounded-md cursor-pointer">
                       Clear Filter: {{ selectedMonthFilter() }} &times;
                     </button>
                   }
                 </div>
-                <div class="relative h-44 flex items-end justify-between px-6 pt-6 pb-2 bg-slate-950/20 rounded-2xl border border-slate-850">
+                <div class="relative h-44 flex items-end justify-between px-6 pt-6 pb-2 bg-gray-50 rounded-2xl border border-gray-200">
                   <!-- Y-Axis Gridlines -->
-                  <div class="absolute left-0 right-0 top-[25%] border-t border-slate-800/30 border-dashed pointer-events-none"></div>
-                  <div class="absolute left-0 right-0 top-[50%] border-t border-slate-800/30 border-dashed pointer-events-none"></div>
-                  <div class="absolute left-0 right-0 top-[75%] border-t border-slate-800/30 border-dashed pointer-events-none"></div>
+                  <div class="absolute left-0 right-0 top-[25%] border-t border-gray-200 border-dashed pointer-events-none"></div>
+                  <div class="absolute left-0 right-0 top-[50%] border-t border-gray-200 border-dashed pointer-events-none"></div>
+                  <div class="absolute left-0 right-0 top-[75%] border-t border-gray-200 border-dashed pointer-events-none"></div>
 
                   @for (m of chart3Data(); track m.month) {
                     <div class="flex-1 flex flex-col items-center justify-end h-full relative group">
                       <!-- Bar Tooltip -->
-                      <div class="absolute bottom-full mb-2 opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-30 w-32 bg-slate-950 border border-slate-800 rounded-xl p-2 shadow-2xl text-center text-[10px]">
-                        <span class="font-bold text-slate-200 block">{{ m.monthName }} 2026</span>
+                      <div class="absolute bottom-full mb-2 opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-30 w-32 bg-gray-50 border border-gray-200 rounded-xl p-2 shadow-2xl text-center text-[10px]">
+                        <span class="font-bold text-gray-800 block">{{ m.monthName }} 2026</span>
                         <span class="text-indigo-400 font-bold font-mono">{{ m.amount | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                       </div>
 
@@ -288,7 +288,7 @@ interface ChartMonthData {
                       ></div>
                       
                       <!-- X-Axis Label -->
-                      <span class="text-[10px] font-mono mt-2 text-slate-500 font-bold select-none group-hover:text-slate-350">
+                      <span class="text-[10px] font-mono mt-2 text-gray-500 font-bold select-none group-hover:text-gray-700">
                         {{ m.monthName }}
                       </span>
                     </div>
@@ -298,18 +298,18 @@ interface ChartMonthData {
             </div>
 
             <!-- Chart 4: PO Status Distribution -->
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl flex flex-col justify-between min-h-[320px]">
+            <div class="bg-white border border-gray-200 p-6 rounded-3xl shadow-xl flex flex-col justify-between min-h-[320px]">
               <div>
-                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Chart 4: PO Status Distribution</h3>
+                <h3 class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-4">Chart 4: PO Status Distribution</h3>
                 <div class="flex items-center justify-center gap-8 py-2">
                   <!-- Donut Chart -->
                   <div 
-                    class="relative w-28 h-28 rounded-full flex items-center justify-center shadow-lg shadow-black/30 border border-white/5 transition-transform duration-300 hover:scale-102"
+                    class="relative w-28 h-28 rounded-full flex items-center justify-center shadow-lg shadow-sm border border-gray-200 transition-transform duration-300 hover:scale-102"
                     [style.background]="chart4Data().gradient"
                   >
                     <!-- Inner Hole for Donut Effect -->
-                    <div class="w-18 h-18 bg-slate-900 rounded-full flex items-center justify-center border border-white/5">
-                      <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">POs</div>
+                    <div class="w-18 h-18 bg-white rounded-full flex items-center justify-center border border-gray-200">
+                      <div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">POs</div>
                     </div>
                   </div>
 
@@ -317,18 +317,18 @@ interface ChartMonthData {
                   <div class="space-y-2.5 text-xs font-semibold">
                     <div class="flex items-center gap-2">
                       <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-                      <span class="text-slate-300 font-mono text-xs">{{ chart4Data().receivedPct }}%</span>
-                      <span class="text-slate-455 font-medium">Received</span>
+                      <span class="text-gray-700 font-mono text-xs">{{ chart4Data().receivedPct }}%</span>
+                      <span class="text-gray-500 font-medium">Received</span>
                     </div>
                     <div class="flex items-center gap-2">
                       <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
-                      <span class="text-slate-300 font-mono text-xs">{{ chart4Data().pendingPct }}%</span>
-                      <span class="text-slate-455 font-medium">Pending</span>
+                      <span class="text-gray-700 font-mono text-xs">{{ chart4Data().pendingPct }}%</span>
+                      <span class="text-gray-500 font-medium">Pending</span>
                     </div>
                     <div class="flex items-center gap-2">
                       <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
-                      <span class="text-slate-300 font-mono text-xs">{{ chart4Data().postponedPct }}%</span>
-                      <span class="text-slate-455 font-medium">Postponed</span>
+                      <span class="text-gray-700 font-mono text-xs">{{ chart4Data().postponedPct }}%</span>
+                      <span class="text-gray-500 font-medium">Postponed</span>
                     </div>
                   </div>
                 </div>
@@ -338,39 +338,39 @@ interface ChartMonthData {
           </div>
 
           <!-- Tableau Bullet Graph Chart Section -->
-          <section class="bg-slate-900 border border-slate-800 p-6 rounded-3xl shadow-xl space-y-4 my-6">
+          <section class="bg-white border border-gray-200 p-6 rounded-3xl shadow-xl space-y-4 my-6">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider">Monthly Budget Bullet Chart (Tableau Style)</h2>
-                <p class="text-[10px] text-slate-450 mt-0.5">Centered solid bars show Actual Spent (PO + PR stacked). Horizontal reference lines show Target Budget ceilings.</p>
+                <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wider">Monthly Budget Bullet Chart (Tableau Style)</h2>
+                <p class="text-[10px] text-gray-500 mt-0.5">Centered solid bars show Actual Spent (PO + PR stacked). Horizontal reference lines show Target Budget ceilings.</p>
               </div>
               
               <!-- Legend Visual -->
               <div class="flex flex-wrap items-center gap-5 text-[10px] font-semibold">
                 <div class="flex items-center gap-1.5">
                   <span class="w-3 h-3 rounded bg-emerald-500 shrink-0"></span>
-                  <span class="text-slate-400">PO Amount</span>
+                  <span class="text-gray-600">PO Amount</span>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <span class="w-3 h-3 rounded bg-indigo-500 shrink-0"></span>
-                  <span class="text-slate-400">PR Amount</span>
+                  <span class="text-gray-600">PR Amount</span>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <span class="w-4 h-1 rounded bg-slate-400 shrink-0"></span>
-                  <span class="text-slate-400">Target Budget</span>
+                  <span class="text-gray-600">Target Budget</span>
                 </div>
               </div>
             </div>
 
             <!-- Bullet Graph Visual -->
-            <div class="relative h-64 border-b border-slate-800 flex items-end justify-between pl-20 pr-10 pb-2 bg-slate-950/20 rounded-2xl pt-8">
+            <div class="relative h-64 border-b border-gray-200 flex items-end justify-between pl-20 pr-10 pb-2 bg-gray-50 rounded-2xl pt-8">
               <!-- Y-Axis Gridlines -->
-              <div class="absolute left-0 right-0 top-[25%] border-t border-slate-800/30 border-dashed pointer-events-none"></div>
-              <div class="absolute left-0 right-0 top-[50%] border-t border-slate-800/30 border-dashed pointer-events-none"></div>
-              <div class="absolute left-0 right-0 top-[75%] border-t border-slate-800/30 border-dashed pointer-events-none"></div>
+              <div class="absolute left-0 right-0 top-[25%] border-t border-gray-200 border-dashed pointer-events-none"></div>
+              <div class="absolute left-0 right-0 top-[50%] border-t border-gray-200 border-dashed pointer-events-none"></div>
+              <div class="absolute left-0 right-0 top-[75%] border-t border-gray-200 border-dashed pointer-events-none"></div>
               
               <!-- Y-Axis Labels -->
-              <div class="absolute left-4 top-8 bottom-8 flex flex-col justify-between text-[9px] text-slate-500 font-mono select-none pointer-events-none text-left h-[calc(100%-3rem)]">
+              <div class="absolute left-4 top-8 bottom-8 flex flex-col justify-between text-[9px] text-gray-500 font-mono select-none pointer-events-none text-left h-[calc(100%-3rem)]">
                 <span class="absolute top-[0%] -translate-y-1/2">{{ tableauMaxVal() | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                 <span class="absolute top-[25%] -translate-y-1/2">{{ tableauMaxVal() * 0.75 | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                 <span class="absolute top-[50%] -translate-y-1/2">{{ tableauMaxVal() * 0.50 | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
@@ -385,8 +385,8 @@ interface ChartMonthData {
                   class="flex-1 max-w-[120px] h-full flex flex-col items-center justify-end relative group cursor-pointer transition-all duration-300 rounded-xl"
                 >
                   <!-- Tooltip -->
-                  <div class="absolute bottom-full mb-3 opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-30 w-56 bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-2xl shadow-black text-xs">
-                    <div class="font-bold text-slate-200 mb-2 border-b border-slate-850 pb-1 flex justify-between items-center">
+                  <div class="absolute bottom-full mb-3 opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 z-30 w-56 bg-white border border-gray-200 rounded-2xl p-4 shadow-2xl shadow-md text-xs">
+                    <div class="font-bold text-gray-800 mb-2 border-b border-gray-200 pb-1 flex justify-between items-center">
                       <span>{{ m.monthName }} 2026</span>
                       @if (m.exceedsBudget) {
                         <span class="text-[9px] text-red-400 bg-red-950/50 border border-red-900/30 px-1.5 py-0.5 rounded-md font-bold">OVER BUDGET</span>
@@ -394,18 +394,18 @@ interface ChartMonthData {
                     </div>
                     <div class="space-y-1.5">
                       <div class="flex justify-between">
-                        <span class="text-slate-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>PO Amount</span>
-                        <span class="font-mono font-bold text-slate-200">{{ m.poAmount | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
+                        <span class="text-gray-600 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>PO Amount</span>
+                        <span class="font-mono font-bold text-gray-800">{{ m.poAmount | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                       </div>
                       <div class="flex justify-between">
-                        <span class="text-slate-400 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>PR Amount</span>
-                        <span class="font-mono font-bold text-slate-200">{{ m.prAmount | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
+                        <span class="text-gray-600 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>PR Amount</span>
+                        <span class="font-mono font-bold text-gray-800">{{ m.prAmount | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                       </div>
-                      <div class="flex justify-between border-t border-slate-850 pt-1.5 font-bold text-indigo-300">
+                      <div class="flex justify-between border-t border-gray-200 pt-1.5 font-bold text-indigo-300">
                         <span>Total Actual</span>
                         <span class="font-mono">{{ m.totalActual | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                       </div>
-                      <div class="flex justify-between text-slate-550 border-t border-slate-850 pt-1 text-[10px]">
+                      <div class="flex justify-between text-slate-550 border-t border-gray-200 pt-1 text-[10px]">
                         <span>Budget Ceiling</span>
                         <span class="font-mono">{{ m.targetBudget | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                       </div>
@@ -418,7 +418,7 @@ interface ChartMonthData {
                     <!-- Shaded Target Background Zone (Wide, Light Shading) -->
                     <div 
                       [style.height]="m.targetHeightPercent + '%'"
-                      class="absolute w-16 bg-slate-800/15 border-x border-slate-800/20 transition-all duration-300 bottom-0 z-1 rounded-t-sm"
+                      class="absolute w-16 bg-gray-100 border-x border-gray-200 transition-all duration-300 bottom-0 z-1 rounded-t-sm"
                     ></div>
 
                     <!-- Target Budget Reference Line (Wide, thin horizontal bar) -->
@@ -451,7 +451,7 @@ interface ChartMonthData {
                   </div>
 
                   <!-- X-Axis Label -->
-                  <span class="text-xs font-mono mt-3 select-none text-slate-400 font-semibold group-hover:text-slate-200">
+                  <span class="text-xs font-mono mt-3 select-none text-gray-600 font-semibold group-hover:text-gray-800">
                     {{ m.monthName }}
                   </span>
                 </div>
@@ -463,17 +463,17 @@ interface ChartMonthData {
           <div class="grid grid-cols-1 xl:grid-cols-3 gap-8 items-start">
             
             <!-- Left Side: Interactive Items In-Progress Table (Span 2) -->
-            <div class="xl:col-span-2 bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl flex flex-col min-h-[350px]">
+            <div class="xl:col-span-2 bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-xl flex flex-col min-h-[350px]">
               <!-- Header -->
-              <div class="px-6 py-5 border-b border-slate-800 flex flex-wrap gap-4 items-center justify-between">
+              <div class="px-6 py-5 border-b border-gray-200 flex flex-wrap gap-4 items-center justify-between">
                 <div>
-                  <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                  <h3 class="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
                     Active PO Orders & Shipments
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                       {{ activeItems().length }} active
                     </span>
                   </h3>
-                  <p class="text-[10px] text-slate-500 mt-1">Select any PO slated for delivery to confirm receipt or request a postponement.</p>
+                  <p class="text-[10px] text-gray-500 mt-1">Select any PO slated for delivery to confirm receipt or request a postponement.</p>
                 </div>
                 
                 <!-- Dropdown Filters -->
@@ -494,7 +494,7 @@ interface ChartMonthData {
                     <select 
                       [ngModel]="selectedDepartment()" 
                       (ngModelChange)="onDepartmentChange($event)"
-                      class="bg-slate-950 border border-indigo-950/60 text-slate-200 text-xs rounded-xl py-1.5 px-3 focus:outline-none focus:border-indigo-500 cursor-pointer font-semibold shadow-sm shadow-indigo-900/10"
+                      class="bg-gray-50 border border-indigo-950/60 text-gray-800 text-xs rounded-xl py-1.5 px-3 focus:outline-none focus:border-indigo-500 cursor-pointer font-semibold shadow-sm shadow-indigo-900/10"
                     >
                       @for (dept of departments(); track dept) {
                         <option [value]="dept">{{ dept }}</option>
@@ -504,11 +504,11 @@ interface ChartMonthData {
 
                   <!-- Section Filter -->
                   <div class="flex flex-col">
-                    <label class="text-[9px] uppercase font-bold text-slate-400 mb-1">Section</label>
+                    <label class="text-[9px] uppercase font-bold text-gray-600 mb-1">Section</label>
                     <select 
                       [ngModel]="selectedSection()" 
                       (ngModelChange)="onSectionChange($event)"
-                      class="bg-slate-950 border border-slate-800 text-slate-200 text-xs rounded-xl py-1.5 px-3 focus:outline-none focus:border-indigo-500 cursor-pointer font-semibold"
+                      class="bg-gray-50 border border-gray-200 text-gray-800 text-xs rounded-xl py-1.5 px-3 focus:outline-none focus:border-indigo-500 cursor-pointer font-semibold"
                     >
                       @for (sec of sections(); track sec) {
                         <option [value]="sec">{{ sec }}</option>
@@ -519,7 +519,7 @@ interface ChartMonthData {
                   @if (hasActiveFilters()) {
                     <button 
                       (click)="resetAllFilters()"
-                      class="mt-4 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs py-1.5 px-3 rounded-xl transition-all cursor-pointer font-semibold"
+                      class="mt-4 bg-gray-100 hover:bg-slate-700 text-gray-800 text-xs py-1.5 px-3 rounded-xl transition-all cursor-pointer font-semibold"
                     >
                       Clear Filters
                     </button>
@@ -531,7 +531,7 @@ interface ChartMonthData {
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr class="bg-slate-950/50 text-slate-400 uppercase tracking-wider text-[9px] font-bold border-b border-slate-800">
+                    <tr class="bg-gray-50 text-gray-600 uppercase tracking-wider text-[9px] font-bold border-b border-gray-200">
                       <th class="py-3.5 px-6">Doc No</th>
                       <th class="py-3.5 px-4">Item details</th>
                       <th class="py-3.5 px-4">Department & Section</th>
@@ -542,7 +542,7 @@ interface ChartMonthData {
                   <tbody class="divide-y divide-slate-850">
                     @if (activeItems().length === 0) {
                       <tr>
-                        <td colspan="5" class="text-center py-16 text-slate-500 font-semibold">
+                        <td colspan="5" class="text-center py-16 text-gray-500 font-semibold">
                           All orders have been successfully resolved. No active POs.
                         </td>
                       </tr>
@@ -553,18 +553,18 @@ interface ChartMonthData {
                           [class.bg-indigo-900/10]="selectedRow()?.id === item.id"
                           [class.border-l-2]="selectedRow()?.id === item.id"
                           [class.border-indigo-500]="selectedRow()?.id === item.id"
-                          class="hover:bg-slate-850/30 transition-colors cursor-pointer"
+                          class="hover:bg-gray-100 transition-colors cursor-pointer"
                         >
-                          <td class="py-4 px-6 font-mono text-slate-300 font-semibold">{{ item.document_no }}</td>
+                          <td class="py-4 px-6 font-mono text-gray-700 font-semibold">{{ item.document_no }}</td>
                           <td class="py-4 px-4">
-                            <div class="font-bold text-slate-100">{{ item.item_name }}</div>
+                            <div class="font-bold text-gray-900">{{ item.item_name }}</div>
                             <div class="text-[10px] text-slate-550 max-w-[220px] truncate" [title]="item.spec">{{ item.spec }}</div>
                           </td>
-                          <td class="py-4 px-4 text-slate-300">
-                            <div class="font-medium text-slate-200">{{ item.department }}</div>
-                            <div class="text-[10px] text-slate-500">{{ item.section }}</div>
+                          <td class="py-4 px-4 text-gray-700">
+                            <div class="font-medium text-gray-800">{{ item.department }}</div>
+                            <div class="text-[10px] text-gray-500">{{ item.section }}</div>
                           </td>
-                          <td class="py-4 px-4 text-right font-mono font-bold text-slate-200">
+                          <td class="py-4 px-4 text-right font-mono font-bold text-gray-800">
                             {{ item.amount | currency:'THB':'symbol-narrow':'1.0-0' }}
                           </td>
                           <td class="py-4 px-4 text-center">
@@ -586,16 +586,16 @@ interface ChartMonthData {
             <!-- Right Side: Detailed Action Drawer (Span 1) -->
             <div class="xl:col-span-1">
               @if (selectedRow(); as selected) {
-                <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+                <div class="bg-white border border-gray-200 rounded-3xl shadow-2xl overflow-hidden flex flex-col">
                   <!-- Drawer Header -->
-                  <div class="bg-gradient-to-r from-slate-900 to-indigo-950 px-6 py-4 border-b border-slate-800 flex justify-between items-center">
+                  <div class="bg-gradient-to-r from-slate-900 to-indigo-950 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
                     <div>
                       <span class="text-[10px] text-indigo-400 font-extrabold uppercase tracking-wider">Interactive Action Panel</span>
-                      <h3 class="text-xs font-mono font-bold text-slate-100 mt-0.5">{{ selected.document_no }}</h3>
+                      <h3 class="text-xs font-mono font-bold text-gray-900 mt-0.5">{{ selected.document_no }}</h3>
                     </div>
                     <button 
                       (click)="closeDrawer()" 
-                      class="text-slate-400 hover:text-slate-200 text-lg font-bold p-1 cursor-pointer"
+                      class="text-gray-600 hover:text-gray-800 text-lg font-bold p-1 cursor-pointer"
                     >
                       &times;
                     </button>
@@ -604,30 +604,30 @@ interface ChartMonthData {
                   <!-- Item details Box -->
                   <div class="p-6 space-y-5">
                     
-                    <div class="space-y-2 bg-slate-950/60 p-4 rounded-2xl border border-slate-850">
+                    <div class="space-y-2 bg-gray-50 p-4 rounded-2xl border border-gray-200">
                       <div>
-                        <span class="text-slate-500 block text-[9px] uppercase tracking-wider font-semibold">Item Details</span>
-                        <div class="text-xs font-bold text-slate-200 truncate">{{ selected.item_name }}</div>
+                        <span class="text-gray-500 block text-[9px] uppercase tracking-wider font-semibold">Item Details</span>
+                        <div class="text-xs font-bold text-gray-800 truncate">{{ selected.item_name }}</div>
                       </div>
-                      <div class="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-slate-900 mt-2">
+                      <div class="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-gray-200 mt-2">
                         <div>
-                          <span class="text-slate-500 block text-[9px] uppercase">Amount</span>
+                          <span class="text-gray-500 block text-[9px] uppercase">Amount</span>
                           <span class="font-bold font-mono text-indigo-400">{{ selected.amount | currency:'THB':'symbol-narrow':'1.0-0' }}</span>
                         </div>
                         <div>
-                          <span class="text-slate-500 block text-[9px] uppercase">Department</span>
-                          <span class="font-bold text-slate-250 truncate block">{{ selected.department }}</span>
+                          <span class="text-gray-500 block text-[9px] uppercase">Department</span>
+                          <span class="font-bold text-gray-800 truncate block">{{ selected.department }}</span>
                         </div>
                       </div>
                     </div>
 
                     <!-- Action Tabs -->
-                    <div class="flex border-b border-slate-800">
+                    <div class="flex border-b border-gray-200">
                       <button 
                         (click)="activeTab.set('postpone')"
                         [class.border-indigo-500]="activeTab() === 'postpone'"
                         [class.text-indigo-400]="activeTab() === 'postpone'"
-                        class="flex-1 text-center py-2.5 font-bold text-xs uppercase border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all cursor-pointer"
+                        class="flex-1 text-center py-2.5 font-bold text-xs uppercase border-b-2 border-transparent text-gray-600 hover:text-gray-800 transition-all cursor-pointer"
                       >
                         Option A: Postpone
                       </button>
@@ -635,7 +635,7 @@ interface ChartMonthData {
                         (click)="activeTab.set('receive')"
                         [class.border-emerald-500]="activeTab() === 'receive'"
                         [class.text-emerald-400]="activeTab() === 'receive'"
-                        class="flex-1 text-center py-2.5 font-bold text-xs uppercase border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all cursor-pointer"
+                        class="flex-1 text-center py-2.5 font-bold text-xs uppercase border-b-2 border-transparent text-gray-600 hover:text-gray-800 transition-all cursor-pointer"
                       >
                         Option B: Receive
                       </button>
@@ -657,24 +657,24 @@ interface ChartMonthData {
                         }
 
                         <div class="space-y-1">
-                          <label for="postponeDate" class="block text-xs font-semibold text-slate-400">Postpone Expected Date <span class="text-red-400">*</span></label>
+                          <label for="postponeDate" class="block text-xs font-semibold text-gray-600">Postpone Expected Date <span class="text-red-400">*</span></label>
                           <input 
                             type="date" 
                             id="postponeDate"
                             [(ngModel)]="postponeDate"
-                            class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
+                            class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs text-gray-900 focus:outline-none focus:border-indigo-500"
                             required
                           />
                         </div>
 
                         <div class="space-y-1">
-                          <label for="postponeReason" class="block text-xs font-semibold text-slate-400">Postpone Reason <span class="text-red-400">*</span></label>
+                          <label for="postponeReason" class="block text-xs font-semibold text-gray-600">Postpone Reason <span class="text-red-400">*</span></label>
                           <textarea 
                             id="postponeReason"
                             [(ngModel)]="postponeReason"
                             rows="3"
                             placeholder="Specify why delivery date is postponed..."
-                            class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-650 focus:outline-none focus:border-indigo-500 resize-none"
+                            class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs text-gray-900 placeholder-slate-650 focus:outline-none focus:border-indigo-500 resize-none"
                             required
                           ></textarea>
                         </div>
@@ -682,7 +682,7 @@ interface ChartMonthData {
                         <button 
                           (click)="submitPostpone(selected.id)"
                           [disabled]="!postponeDate || !postponeReason.trim()"
-                          class="w-full bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white font-semibold py-2.5 rounded-xl transition-all shadow-md shadow-indigo-500/10 cursor-pointer disabled:cursor-not-allowed text-xs active:scale-98"
+                          class="w-full bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 disabled:from-slate-800 disabled:to-slate-800 disabled:text-gray-500 text-gray-900 font-semibold py-2.5 rounded-xl transition-all shadow-md shadow-indigo-500/10 cursor-pointer disabled:cursor-not-allowed text-xs active:scale-98"
                         >
                           Request Postpone
                         </button>
@@ -700,36 +700,36 @@ interface ChartMonthData {
                         }
 
                         <div class="space-y-1">
-                          <label for="receiveDate" class="block text-xs font-semibold text-slate-400">Received Date <span class="text-red-400">*</span></label>
+                          <label for="receiveDate" class="block text-xs font-semibold text-gray-600">Received Date <span class="text-red-400">*</span></label>
                           <input 
                             type="date" 
                             id="receiveDate"
                             [(ngModel)]="receiveDate"
-                            class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
+                            class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs text-gray-900 focus:outline-none focus:border-emerald-500"
                             required
                           />
                         </div>
 
                         <div class="space-y-1">
-                          <label for="receiveReason" class="block text-xs font-semibold text-slate-400">Receiving Note/Remarks <span class="text-red-400">*</span></label>
+                          <label for="receiveReason" class="block text-xs font-semibold text-gray-600">Receiving Note/Remarks <span class="text-red-400">*</span></label>
                           <textarea 
                             id="receiveReason"
                             [(ngModel)]="receiveReason"
                             rows="2"
                             placeholder="Enter remarks/quality findings on receipt..."
-                            class="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-655 focus:outline-none focus:border-emerald-500 resize-none"
+                            class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs text-gray-900 placeholder-slate-655 focus:outline-none focus:border-emerald-500 resize-none"
                             required
                           ></textarea>
                         </div>
 
-                        <div class="p-3 bg-slate-950/40 border border-slate-800 rounded-xl flex items-start gap-2.5">
+                        <div class="p-3 bg-gray-50 border border-gray-200 rounded-xl flex items-start gap-2.5">
                           <input 
                             type="checkbox" 
                             id="confirmCheck"
                             [(ngModel)]="isReceivedChecked"
-                            class="mt-1 w-4 h-4 rounded text-emerald-500 border-slate-800 focus:ring-emerald-500 focus:ring-offset-slate-900 bg-slate-950 cursor-pointer"
+                            class="mt-1 w-4 h-4 rounded text-emerald-500 border-gray-200 focus:ring-emerald-500 focus:ring-offset-slate-900 bg-gray-50 cursor-pointer"
                           />
-                          <label for="confirmCheck" class="text-[11px] text-slate-400 leading-normal select-none cursor-pointer">
+                          <label for="confirmCheck" class="text-[11px] text-gray-600 leading-normal select-none cursor-pointer">
                             Items received correctly according to the specs and quantity.
                           </label>
                         </div>
@@ -737,7 +737,7 @@ interface ChartMonthData {
                         <button 
                           (click)="submitReceive(selected.id)"
                           [disabled]="!receiveDate || !receiveReason.trim() || !isReceivedChecked"
-                          class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white font-semibold py-2.5 rounded-xl transition-all shadow-md shadow-emerald-500/10 cursor-pointer disabled:cursor-not-allowed text-xs active:scale-98"
+                          class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 disabled:from-slate-800 disabled:to-slate-800 disabled:text-gray-500 text-gray-900 font-semibold py-2.5 rounded-xl transition-all shadow-md shadow-emerald-500/10 cursor-pointer disabled:cursor-not-allowed text-xs active:scale-98"
                         >
                           Submit Receive Confirmation
                         </button>
@@ -747,13 +747,13 @@ interface ChartMonthData {
                   </div>
                 </div>
               } @else {
-                <div class="bg-slate-900/40 border border-slate-850 border-dashed rounded-3xl p-8 text-center text-slate-500 min-h-[300px] flex flex-col items-center justify-center">
-                  <div class="w-12 h-12 rounded-2xl bg-slate-850/50 flex items-center justify-center mb-4 text-slate-400">
+                <div class="bg-white border border-gray-200 border-dashed rounded-3xl p-8 text-center text-gray-500 min-h-[300px] flex flex-col items-center justify-center">
+                  <div class="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center mb-4 text-gray-600">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
                     </svg>
                   </div>
-                  <p class="text-xs font-bold text-slate-350">No PO Selected</p>
+                  <p class="text-xs font-bold text-gray-700">No PO Selected</p>
                   <p class="text-[10px] text-slate-550 mt-1 max-w-[200px] mx-auto">Select any PO in the table to display action forms.</p>
                 </div>
               }
@@ -762,29 +762,29 @@ interface ChartMonthData {
           </div>
 
           <!-- Section C: Transaction History Log Timeline (ประวัติทำรายการ) -->
-          <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
-            <div class="border-b border-slate-800 pb-3 mb-6">
-              <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider">Transaction History Log</h2>
-              <p class="text-[10px] text-slate-400">Chronological history log of all receive, postponement, and approval workflows.</p>
+          <section class="bg-white border border-gray-200 rounded-3xl p-6 shadow-xl">
+            <div class="border-b border-gray-200 pb-3 mb-6">
+              <h2 class="text-sm font-bold text-gray-800 uppercase tracking-wider">Transaction History Log</h2>
+              <p class="text-[10px] text-gray-600">Chronological history log of all receive, postponement, and approval workflows.</p>
             </div>
 
             <!-- Scrollable Timeline -->
             <div class="max-h-[350px] overflow-y-auto space-y-4 pr-2">
               @if (historyLogs().length === 0) {
-                <div class="text-center py-8 text-slate-600 text-xs">No transaction history log recorded.</div>
+                <div class="text-center py-8 text-gray-400 text-xs">No transaction history log recorded.</div>
               } @else {
-                <div class="relative border-l border-slate-800 ml-4 space-y-6">
+                <div class="relative border-l border-gray-200 ml-4 space-y-6">
                   @for (log of historyLogs(); track log.id) {
                     <div class="relative pl-6">
                       <!-- Indicator circle -->
                       <span 
                         [class]="timelineDotClass(log.action_type)"
-                        class="absolute -left-2 w-4 h-4 rounded-full flex items-center justify-center border border-slate-900 text-[8px] font-bold text-white shadow-lg"
+                        class="absolute -left-2 w-4 h-4 rounded-full flex items-center justify-center border border-gray-200 text-[8px] font-bold text-gray-900 shadow-lg"
                       >
                       </span>
 
                       <!-- Content Card -->
-                      <div class="bg-slate-950/40 border border-slate-850 p-4 rounded-2xl flex flex-wrap justify-between gap-4 items-center">
+                      <div class="bg-gray-50 border border-gray-200 p-4 rounded-2xl flex flex-wrap justify-between gap-4 items-center">
                         <div class="space-y-1">
                           <div class="flex items-center gap-2">
                             <span 
@@ -793,15 +793,15 @@ interface ChartMonthData {
                             >
                               {{ log.action_type }}
                             </span>
-                            <span class="font-mono text-xs font-semibold text-slate-300">{{ log.document_no }}</span>
+                            <span class="font-mono text-xs font-semibold text-gray-700">{{ log.document_no }}</span>
                           </div>
-                          <p class="text-sm font-bold text-slate-100">{{ log.item_name }}</p>
-                          <p class="text-xs text-slate-450 italic">"{{ log.reason }}"</p>
+                          <p class="text-sm font-bold text-gray-900">{{ log.item_name }}</p>
+                          <p class="text-xs text-gray-500 italic">"{{ log.reason }}"</p>
                         </div>
 
                         <div class="text-right text-xs">
-                          <div class="text-slate-400 font-semibold font-mono">Date: {{ log.date }}</div>
-                          <div class="text-[10px] text-slate-600 mt-1">{{ log.timestamp | date:'short' }}</div>
+                          <div class="text-gray-600 font-semibold font-mono">Date: {{ log.date }}</div>
+                          <div class="text-[10px] text-gray-400 mt-1">{{ log.timestamp | date:'short' }}</div>
                         </div>
                       </div>
                     </div>
@@ -1145,7 +1145,7 @@ export class DepartmentDashboardComponent {
       case 'Warning':
         return 'border-amber-900/60 bg-amber-950/10 shadow-lg shadow-amber-950/10';
       default:
-        return 'border-slate-800 bg-slate-900/20';
+        return 'border-gray-200 bg-white';
     }
   }
 
@@ -1156,7 +1156,7 @@ export class DepartmentDashboardComponent {
       case 'Warning':
         return 'bg-amber-500/10 text-amber-400 border-amber-500/25';
       default:
-        return 'bg-slate-800 text-slate-400 border-slate-700/50';
+        return 'bg-gray-100 text-gray-600 border-slate-700/50';
     }
   }
 
@@ -1169,13 +1169,13 @@ export class DepartmentDashboardComponent {
       case 'Pending Postpone Approval':
         return 'bg-amber-500/10 text-amber-400 border-amber-500/20 animate-pulse';
       case 'Completed':
-        return 'bg-slate-800 text-slate-500 border-slate-700';
+        return 'bg-gray-100 text-gray-500 border-slate-700';
       case 'Postponed':
         return 'bg-violet-500/10 text-violet-400 border-violet-500/20';
       case 'Rejected':
         return 'bg-red-500/10 text-red-400 border-red-500/20';
       default:
-        return 'bg-slate-800 text-slate-400 border-slate-700';
+        return 'bg-gray-100 text-gray-600 border-slate-700';
     }
   }
 
